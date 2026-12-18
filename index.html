@@ -44,6 +44,20 @@ canvas{position:relative;z-index:1;display:block;width:100%;height:100%;filter:d
   <button class="palette-btn" data-palette="midnight" aria-label="Midnight blue" title="Midnight blue"><i style="background:linear-gradient(135deg,#d8e5f4,#344d70)"></i></button>
 </div>
 <audio id="love-song" src="earrings.mp3" preload="auto" autoplay loop playsinline></audio>
+<script>
+const song = document.getElementById('love-song');
+song.volume = 0.7;
+
+function startSong() {
+  song.play().catch(() => {});
+}
+
+window.addEventListener('pointerdown', startSong, { once: true });
+window.addEventListener('touchstart', startSong, { once: true });
+window.addEventListener('keydown', startSong, { once: true });
+
+song.play().catch(() => {});
+</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (() => {
@@ -134,22 +148,6 @@ function endPointer(e){pointers.delete(e.pointerId);dragging=false;if(pointers.s
 stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);
 window.addEventListener('resize',resize);
 stage.addEventListener('wheel',e=>{zoom=clamp(zoom*(e.deltaY<0?1.08:.92),.65,1.8)},{passive:true});
-})();
-</script>
-<script>
-(() => {
-  const audio = document.getElementById('love-song');
-  if (!audio) return;
-  audio.volume = 0.85;
-  const attemptPlay = () => audio.play().catch(() => {});
-  attemptPlay();
-  const startAfterGesture = () => {
-    attemptPlay();
-    document.removeEventListener('pointerdown', startAfterGesture, true);
-    document.removeEventListener('keydown', startAfterGesture, true);
-  };
-  document.addEventListener('pointerdown', startAfterGesture, true);
-  document.addEventListener('keydown', startAfterGesture, true);
 })();
 </script>
 </body>
